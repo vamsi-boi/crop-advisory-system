@@ -25,6 +25,13 @@ A simple and interactive web application that recommends the most suitable crop 
 - 🖥️ Built with Streamlit for fast and interactive UI
 - 💡 Lightweight and easy to run locally
 
+## 📊 Dataset & Model
+
+- **Dataset:** [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset) (Kaggle), 2,200 samples covering 22 crops
+- **Features:** Nitrogen (N), Phosphorous (P), Potassium (K), temperature, humidity, soil pH and rainfall
+- **Model:** Random Forest classifier
+- **Accuracy:** 99.5% on a held-out 20% test split (99.4% with 5-fold cross-validation)
+
 ## 🛠️ Tech Stack
 
 - Python 3.8+
@@ -36,10 +43,11 @@ A simple and interactive web application that recommends the most suitable crop 
 ## 🚀 How to Run the App
 
 ```bash
-git clone https://github.com/your-username/crop-advisory-system.git
+git clone https://github.com/vamsi-boi/crop-advisory-system.git
 cd crop-advisory-system
 pip install -r requirements.txt
 python -m streamlit run crop_recommendation_app.py
+```
 
 
 

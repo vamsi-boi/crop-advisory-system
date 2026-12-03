@@ -6,6 +6,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
 
 # === PAGE CONFIG ===
 st.set_page_config(page_title="🌾 Crop Advisor for Farmers", layout="centered")
@@ -25,11 +27,17 @@ y = df["label"]
 # === TRAIN MODEL ===
 @st.cache_resource
 def train_model():
-    model = RandomForestClassifier()
-    model.fit(X, y)
-    return model
+    # Hold out 20% of the data to measure accuracy on unseen samples
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42, stratify=y
+    )
+    model = RandomForestClassifier(random_state=42)
+    model.fit(X_train, y_train)
+    accuracy = accuracy_score(y_test, model.predict(X_test))
+    return model, accuracy
 
-model = train_model()
+model, test_accuracy = train_model()
+st.caption(f"Model: Random Forest | Test accuracy: {test_accuracy * 100:.1f}% on {len(df)} samples, {y.nunique()} crops")
 
 # === SIDEBAR INPUTS ===
 st.sidebar.header("📥 Enter Soil & Climate Info")
@@ -42,7 +50,7 @@ humidity = st.sidebar.slider("Humidity (%)", 10.0, 100.0, 80.0)
 ph = st.sidebar.slider("Soil pH", 3.5, 9.5, 6.5)
 rainfall = st.sidebar.slider("Rainfall (mm)", 20.0, 300.0, 150.0)
 
-user_input = np.array([[N, P, K, temperature, humidity, ph, rainfall]])
+user_input = pd.DataFrame([[N, P, K, temperature, humidity, ph, rainfall]], columns=X.columns)
 
 # === RECOMMENDATION LOGIC ===
 if st.sidebar.button("🌱 Recommend Crop"):
