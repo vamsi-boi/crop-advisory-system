@@ -1,5 +1,10 @@
-[CropAdvisoryPresentation.pptx](https://github.com/user-attachments/files/21392550/CropAdvisoryPresentation.pptx)
-#  Team Members
+# 🌾 Crop Advisory System (Streamlit App)
+
+A simple and interactive web application that recommends the most suitable crop to grow based on input soil parameters and environmental conditions, built using Streamlit and machine learning.
+
+📊 Project presentation: [CropAdvisoryPresentation.pptx](https://github.com/user-attachments/files/21392550/CropAdvisoryPresentation.pptx)
+
+## 👥 Team Members
 
 -  Member 1: 24CSEAIML137
              24UG010633
@@ -14,9 +19,6 @@
              24UG010442
              ASHWIN KUMAR PANIGRAHY
 
-# 🌾 Crop Advisory System (Streamlit App)
-
-A simple and interactive web application that recommends the most suitable crop to grow based on input soil parameters and environmental conditions, built using Streamlit and machine learning.
 
 ## 🚀 Features
 
